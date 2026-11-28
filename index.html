@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142f46">
+  <title>SkillQuest: Kasi Spark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="SkillQuest home">
+        <span class="brand-mark">✳</span>
+        <span><strong>SKILLQUEST</strong><small>KASI SPARK LEARNING</small></span>
+      </a>
+      <div class="sidebar-label">LEARNER PORTAL</div>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-panel="route"><span aria-hidden="true">▦</span> My programmes</button>
+        <button class="nav-link" data-panel="squad"><span aria-hidden="true">♧</span> Learner community</button>
+        <button class="nav-link" data-panel="shop"><span aria-hidden="true">✧</span> Rewards &amp; boosts</button>
+      </nav>
+      <div class="sidebar-note"><span>✦</span><strong>Skills for the workplace.</strong><p>Practical learning designed to support your next step.</p></div>
+      <div class="sidebar-footer">KASI SPARK LEARNER PORTAL <span>↗</span></div>
+    </aside>
+
+    <div class="page-content">
+      <header class="topbar">
+        <div class="topbar-title"><span>KASI SPARK LEARNING</span><strong>Learner dashboard</strong></div>
+        <div class="hud" id="hud"></div>
+        <button class="profile-button" id="switch-profile">Switch profile</button>
+      </header>
+
+      <main id="home">
+        <div class="page-heading"><div><div class="eyebrow"><span class="status-dot"></span> LEARNER PORTAL / DASHBOARD</div><h1 id="welcome-heading">Welcome to your learner portal.</h1><p>Access your learning pathway, track your progress and practise workplace skills.</p></div><div class="heading-badge">LEARNER PORTAL &nbsp; / &nbsp; DEMO</div></div>
+
+        <section class="intro" aria-label="Welcome to SkillQuest">
+          <div class="intro-copy">
+            <span class="intro-tag">DIGITAL LEARNING &nbsp; / &nbsp; WORKPLACE READINESS</span>
+            <h2>Learning for<br><em>what comes next.</em></h2>
+            <p>A digital learning experience designed to support TVET training partnerships and prepare learners for the workplace.</p>
+            <button class="hero-button" data-panel="route">View learning pathway <span>↗</span></button>
+          </div>
+          <div class="intro-image" role="img" aria-label="A minibus taxi on a street in Pretoria"></div>
+          <div class="hero-caption">PRACTICAL LEARNING. REAL-WORLD SKILLS.</div>
+        </section>
+
+        <div class="prototype-notice"><span aria-hidden="true">ⓘ</span><p><strong>Prototype learning content.</strong> These activities are for practice; they do not confer an accredited qualification or represent a formal assessment.</p></div>
+
+        <section class="overview-grid" aria-label="Learning overview">
+          <div class="overview-card"><span class="overview-icon">▤</span><div><span>LEARNING PATH</span><strong id="overview-route">Choose a profile</strong><small>Selected pathway</small></div></div>
+          <div class="overview-card"><span class="overview-icon">✓</span><div><span>PROGRESS</span><strong id="overview-progress">—</strong><small>Levels completed</small></div></div>
+          <div class="overview-card"><span class="overview-icon">◷</span><div><span>STUDY PLAN</span><strong id="overview-pace">—</strong><small>Selected pace</small></div></div>
+        </section>
+
+        <div class="section-heading"><div><span class="section-overline">YOUR PROGRAMME OVERVIEW</span><h2>My learning pathway</h2><p>Choose your pathway and continue with your next available activity.</p></div><span class="section-tag">SELF-PACED LEARNING</span></div>
+        <section class="dashboard" aria-label="Your career route">
+          <div class="dashboard-top">
+            <div class="route-heading">
+              <div class="section-kicker">SELECT A LEARNING PATHWAY</div>
+              <div class="route-select-wrap">
+                <label class="sr-only" for="route-select">Choose career pathway</label>
+                <select id="route-select"></select><span class="select-chevron">⌄</span>
+              </div>
+              <p id="route-description"></p>
+            </div>
+            <div class="pace">
+              <span>CHOOSE YOUR PACE</span>
+              <div class="segmented" role="group" aria-label="Choose your pace">
+                <button data-pace="6">6M <small>FAST TRACK</small></button>
+                <button data-pace="12">12M <small>STEADY PACE</small></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="classroom-body" id="route-map">
+            <div class="course-main">
+              <div class="course-heading"><div><span class="section-overline">LEARNING ACTIVITIES</span><h3>Programme outline</h3><p>Complete each level to unlock the next practice activity.</p></div><span class="course-count">4 LEVELS + FINISH</span></div>
+              <div class="route-track" id="route-track"></div>
+            </div>
+            <aside class="course-aside" aria-label="Course progress">
+              <div class="aside-icon">↗</div><span class="section-overline">LEARNER PROGRESS</span><h3>Your learning progress</h3><p>Track completed practice activities in your selected pathway.</p>
+              <div class="progress-block"><div><strong id="progress-label"></strong><span>PROGRESS IN THIS PATHWAY</span></div><div class="progress-bar"><span id="progress-fill"></span></div></div>
+              <button class="text-button" id="continue-button">CONTINUE LEARNING <span>↗</span></button>
+              <div class="aside-tip"><span>✦</span><p><strong>Study tip</strong><br>Use the focus timer to work through one activity at a time.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <div class="section-heading more-heading"><div><span class="section-overline">LEARNER EXPERIENCE</span><h2>Community and rewards</h2></div></div>
+        <section class="bottom-grid" aria-label="More ways to grow">
+          <button class="feature-card squad-card" data-panel="squad"><span class="feature-icon">♧</span><span class="feature-copy"><small>LEARNER COMMUNITY</small><strong>Squad board</strong><span>Connect with the cohort and recognise progress.</span></span><span class="feature-arrow">↗</span></button>
+          <button class="feature-card shop-card" data-panel="shop"><span class="feature-icon">✧</span><span class="feature-copy"><small>LEARNING REWARDS</small><strong>Rewards and boosts</strong><span>Use Skill Coins earned through activities.</span></span><span class="feature-arrow">↗</span></button>
+        </section>
+        <footer><span>© 2026 SKILLQUEST: KASI SPARK</span><span>MADE WITH PURPOSE, FOR YOUR POTENTIAL <b>✳</b></span><a href="https://unsplash.com/photos/a-white-bus-driving-down-a-street-next-to-tall-buildings-8ZmO5B_0IFE" target="_blank" rel="noopener noreferrer">Taxi photo: Sipho Ndebele / Unsplash ↗</a></footer>
+      </main>
+    </div>
+  </div>
+  <dialog id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <dialog id="profile-modal" aria-labelledby="profile-title">
+    <div class="modal-inner">
+      <div class="modal-kicker">WELCOME TO SKILLQUEST ✦</div>
+      <h2 id="profile-title" class="profile-title">Choose your profile.</h2>
+      <p class="profile-intro">Pick up where you left off, or create a learner to start your journey.</p>
+      <p class="modal-note">Local presentation mode: profiles have no passwords and can be opened by anyone using this computer.</p>
+      <div id="profile-list" class="profile-list"></div>
+      <form id="profile-form">
+        <label for="profile-name">NEW LEARNER NAME</label>
+        <div class="profile-form-row"><input id="profile-name" name="name" maxlength="30" minlength="2" placeholder="Your name" required><button class="primary-button" type="submit">CREATE PROFILE ↗</button></div>
+      </form>
+      <p id="profile-error" class="feedback" role="alert"></p>
+      <button class="secondary-button" id="cancel-profile" type="button" hidden>Cancel</button>
+    </div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
